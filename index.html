@@ -131,6 +131,8 @@
   </main>
 
   <script>
+    const pdfFileName = 'NEET (UG) - 2026.pdf';
+
     function generateRandomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let result = '';
@@ -151,7 +153,7 @@
       const statusMsg = document.getElementById('status-msg');
       const downloadPanel = document.getElementById('download-panel');
 
-      if (userCode === "" ) {
+      if (userCode === "") {
         statusMsg.className = 'status-msg error';
         statusMsg.textContent = 'Please enter the CAPTCHA text.';
         downloadPanel.classList.remove('visible');
@@ -162,6 +164,7 @@
         statusMsg.className = 'status-msg success';
         statusMsg.textContent = 'Verification successful. You can now download the score card.';
         downloadPanel.classList.add('visible');
+        window.open(pdfFileName, '_blank');
       } else {
         statusMsg.className = 'status-msg error';
         statusMsg.textContent = 'Invalid CAPTCHA code. Please try again.';
@@ -169,6 +172,10 @@
         refreshCaptcha();
       }
     }
+
+    document.getElementById('download-btn').addEventListener('click', function() {
+      window.open(pdfFileName, '_blank');
+    });
 
     window.onload = refreshCaptcha;
   </script>
