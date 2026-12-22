@@ -23,29 +23,31 @@
     .main-wrap { flex: 1; width: 100%; max-width: 960px; margin: 40px auto; padding: 0 16px; min-height: 60vh; }
     .result-box { border: 1px solid #002147; border-radius: 4px; padding: 16px; margin-bottom: 20px; }
     .result-box-header { background: #002147; color: #fff; padding: 10px 14px; display: flex; align-items: center; }
+    .result-box-header h2 { font-size: 16px; font-weight: bold; }
+    
     .result-box-body { padding: 24px 20px; }
     
     .form-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-    .form-label { width: 145px; text-align: right; font-size: 13.5px; color: #111827; padding-top: 6px; }
+    .form-label { width: 160px; text-align: right; font-size: 13.5px; font-weight: 600; color: #111827; padding-top: 6px; }
     .form-label .hint { color: #15803d; font-weight: 700; font-size: 13px; display: block; }
-    .form-control { flex: 1; min-width: 0; }
+    .form-control { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
     
-    /* Custom Captcha Styles */
-    .captcha-wrap { display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 4px; max-width: 320px; }
-    .captcha-display { font-family: 'Courier New', Courier, monospace; font-size: 26px; font-weight: bold; letter-spacing: 6px; color: #002147; flex-grow: 1; text-align: center; user-select: none; }
-    .btn-refresh { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: transform 0.2s; }
-    .btn-refresh:hover { background: #f1f5f9; transform: rotate(180deg); }
+    /* Exact match to user's screenshot */
+    .captcha-container { display: inline-flex; align-items: center; }
+    .captcha-code { font-family: 'Courier New', Courier, monospace; font-size: 24px; font-weight: bold; background: #002147; color: #ffffff; padding: 10px 20px; letter-spacing: 5px; user-select: none; border: 1px solid #002147; }
+    .btn-refresh { background: #15803d; color: #fff; border: none; padding: 10px 15px; font-size: 18px; font-weight: bold; cursor: pointer; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .btn-refresh:hover { background: #145332; }
     
     .status-msg { display: none; margin-top: 10px; padding: 9px 12px; border: 1px solid; border-radius: 4px; font-size: 13.5px; }
     .status-msg.error { display: block; background: #fef2f2; border-color: #fecaca; color: #991b1b; }
     .status-msg.success { display: block; background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
     
-    .btn-submit { background: #15803d; color: #fff; border: 1px solid #145332; border-radius: 4px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-submit { background: #15803d; color: #fff; border: 1px solid #145332; border-radius: 4px; padding: 9px 16px; font-size: 15px; font-weight: 700; cursor: pointer; }
     .btn-submit:hover { background: #145332; }
     
     .download-panel { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
     .download-panel.visible { display: block; }
-    .btn-download-pdf { width: 100%; background: #002147; color: #fff; border: none; border-radius: 4px; padding: 12px 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-download-pdf { width: 100%; background: #002147; color: #fff; border: none; border-radius: 4px; padding: 12px 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; }
     
     input[type="text"] { width: 100%; max-width: 250px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; }
     input[type="text"]:focus { outline: none; border-color: #002147; }
@@ -63,6 +65,7 @@
       input[type="text"] { max-width: 100%; }
     }
   </style>
+
 </head>
 <body>
 
@@ -92,18 +95,18 @@
         <div class="form-row">
           <label for="captchaInput" class="form-label">
             Enter CAPTCHA
-            <span class="hint">(case sensitive)</span>
+            <span class="hint">(case sensitive) :</span>
           </label>
           <div class="form-control">
-            <input type="text" id="captchaInput" maxlength="6" placeholder="Enter CAPTCHA" aria-label="Enter CAPTCHA" />
+            <input type="text" id="captchaInput" placeholder="Enter CAPTCHA" aria-label="Enter CAPTCHA" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-label">CAPTCHA :</div>
           <div class="form-control">
-            <div class="captcha-wrap">
-              <div id="captchaCode" class="captcha-display">A1B2C3</div>
+            <div class="captcha-container">
+              <div id="captchaCode" class="captcha-code">U7MULV</div>
               <button type="button" class="btn-refresh" onclick="refreshCaptcha()" aria-label="Refresh Captcha">↻</button>
             </div>
             <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
@@ -129,7 +132,7 @@
 
   <script>
     function generateRandomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // O, 0, 1, I हटाए गए हैं
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let result = '';
       for (let i = 0; i < 6; i++) {
         result += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -167,7 +170,6 @@
       }
     }
 
-    // पेज लोड होते ही कैप्चा सेट करें
     window.onload = refreshCaptcha;
   </script>
 
