@@ -2,116 +2,134 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEET (UG) 2026 Score Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002147">
+  <title>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) - 2026 Score Card</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; line-height: 1.6; }
-
-    /* Header Styling */
-    .header { background: linear-gradient(135deg, #002147, #004085); color: #fff; padding: 20px; text-align: center; border-bottom: 4px solid #f39c12; }
-    .header h1 { font-size: 22px; margin-bottom: 5px; letter-spacing: 0.5px; }
-    .header p { font-size: 14px; opacity: 0.9; }
-
-    .main-container { max-width: 800px; margin: 30px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-
-    h2 { color: #002147; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; font-size: 18px; }
-
-    /* Verification Section */
-    .verification-box { background: #fdfdfd; border: 1px solid #e1e8ed; padding: 25px; border-radius: 8px; margin-bottom: 30px; }
+    body { font-family: Arial, Helvetica, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
     
-    .captcha-wrapper { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; background: #f8f9fa; padding: 15px; border-radius: 6px; border: 1px dashed #cbd5e1; }
-    .captcha-code { font-family: 'Courier New', Courier, monospace; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #002147; flex-grow: 1; text-align: center; user-select: none; text-shadow: 1px 1px 2px #ccc; }
+    .top-header { background: #ffffff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 3px solid #002147; min-height: 80px; }
+    .header-left, .header-right { display: flex; align-items: center; }
+    .header-left { justify-content: flex-start; }
+    .header-right { flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; }
+    .header-logo { height: 38px; width: auto; max-width: 240px; object-fit: contain; display: block; }
+    .header-center { text-align: center; flex: 1; padding: 0 10px; }
+    .header-center h1 { font-size: 17px; font-weight: 700; color: #111827; line-height: 1.35; text-transform: uppercase; }
+    .header-center p { font-size: 15px; font-weight: 600; color: #002147; margin-top: 3px; }
     
-    .btn-refresh { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #002147; background: #002147; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; transition: transform 0.3s ease; }
-    .btn-refresh:hover { transform: rotate(180deg); background: #003366; }
-
-    .input-field { width: 100%; padding: 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; margin-bottom: 20px; }
-    .input-field:focus { outline: none; border-color: #002147; box-shadow: 0 0 5px rgba(0,33,71,0.2); }
-
-    .btn-submit { width: 100%; padding: 14px; background: #28a745; color: #fff; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
-    .btn-submit:hover { background: #218838; }
-
-    /* Results/Scorecard Section (Hidden by Default) */
-    #scorecard-section { display: none; border-top: 2px solid #002147; padding-top: 20px; }
+    .navy-strip { width: 100%; height: 8px; background: #002147; }
     
-    .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-    .info-table th, .info-table td { padding: 12px; border: 1px solid #dee2e6; text-align: left; }
-    .info-table th { background-color: #e9ecef; width: 35%; }
+    .main-wrap { flex: 1; width: 100%; max-width: 960px; margin: 40px auto; padding: 0 16px; min-height: 60vh; }
+    .result-box { border: 1px solid #002147; border-radius: 4px; padding: 16px; margin-bottom: 20px; }
+    .result-box-header { background: #002147; color: #fff; padding: 10px 14px; display: flex; align-items: center; }
+    .result-box-body { padding: 24px 20px; }
+    
+    .form-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .form-label { width: 145px; text-align: right; font-size: 13.5px; color: #111827; padding-top: 6px; }
+    .form-label .hint { color: #15803d; font-weight: 700; font-size: 13px; display: block; }
+    .form-control { flex: 1; min-width: 0; }
+    
+    /* Custom Captcha Styles */
+    .captcha-wrap { display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 4px; max-width: 320px; }
+    .captcha-display { font-family: 'Courier New', Courier, monospace; font-size: 26px; font-weight: bold; letter-spacing: 6px; color: #002147; flex-grow: 1; text-align: center; user-select: none; }
+    .btn-refresh { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: transform 0.2s; }
+    .btn-refresh:hover { background: #f1f5f9; transform: rotate(180deg); }
+    
+    .status-msg { display: none; margin-top: 10px; padding: 9px 12px; border: 1px solid; border-radius: 4px; font-size: 13.5px; }
+    .status-msg.error { display: block; background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .status-msg.success { display: block; background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    
+    .btn-submit { background: #15803d; color: #fff; border: 1px solid #145332; border-radius: 4px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-submit:hover { background: #145332; }
+    
+    .download-panel { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+    .download-panel.visible { display: block; }
+    .btn-download-pdf { width: 100%; background: #002147; color: #fff; border: none; border-radius: 4px; padding: 12px 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    
+    input[type="text"] { width: 100%; max-width: 250px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    input[type="text"]:focus { outline: none; border-color: #002147; }
 
-    .download-btn { display: inline-block; padding: 12px 30px; background-color: #002147; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; margin-top: 10px; }
+    @media (max-width: 640px) {
+      .top-header { flex-direction: column; text-align: center; padding: 12px 14px; gap: 12px; }
+      .header-left, .header-right { justify-content: center; align-items: center; }
+      .header-right { flex-direction: row; gap: 10px; }
+      .header-logo { height: 32px; }
+      .header-center h1 { font-size: 15px; }
+      .header-center p { font-size: 13.5px; }
+      .form-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .form-label { text-align: left; padding-top: 0; width: 100%; }
+      .btn-submit { width: 100%; }
+      input[type="text"] { max-width: 100%; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <h1>National Testing Agency (NTA)</h1>
-    <p>National Eligibility cum Entrance Test (UG) - 2026</p>
-  </div>
+  <header class="top-header">
+    <div class="header-left">
+      <img src="public/left-logo.png" alt="Department of Higher Education" class="header-logo" />
+    </div>
+    <div class="header-center">
+      <h1>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026</h1>
+      <p>Score Card</p>
+    </div>
+    <div class="header-right">
+      <img src="public/nta-logo.png" alt="National Testing Agency" class="header-logo" />
+      <img src="public/nmc-logo.png" alt="National Medical Commission" class="header-logo" />
+    </div>
+  </header>
 
-  <div class="main-container">
-    
-    <!-- Captcha Section -->
-    <div class="verification-box">
-      <h2>Candidate Verification</h2>
-      <p style="margin-bottom: 15px; color: #555;">Please enter the 6-character code as shown in the image below to access your scorecard:</p>
+  <div class="navy-strip"></div>
 
-      <div class="captcha-wrapper">
-        <div id="captcha-display" class="captcha-code">A1B2C3</div>
-        <button type="button" class="btn-refresh" onclick="refreshCaptcha()" aria-label="Refresh Captcha">↻</button>
+  <main class="main-wrap">
+    <section class="result-box">
+      <div class="result-box-header">
+        <h2>View Result</h2>
       </div>
+      <div class="result-box-body">
 
-      <input type="text" id="captcha-input" class="input-field" maxlength="6" placeholder="Enter 6 characters here" autocomplete="off" />
-      
-      <button type="button" class="btn-submit" onclick="verifyCaptcha()">SUBMIT</button>
-    </div>
+        <div class="form-row">
+          <label for="captchaInput" class="form-label">
+            Enter CAPTCHA
+            <span class="hint">(case sensitive)</span>
+          </label>
+          <div class="form-control">
+            <input type="text" id="captchaInput" maxlength="6" placeholder="Enter CAPTCHA" aria-label="Enter CAPTCHA" />
+          </div>
+        </div>
 
-    <!-- Scorecard Section -->
-    <div id="scorecard-section">
-      <h2>Score Card Details</h2>
-      
-      <table class="info-table">
-        <tr>
-          <th>Roll Number</th>
-          <td id="val-roll">2601010101</td>
-        </tr>
-        <tr>
-          <th>Candidate Name</th>
-          <td id="val-name">ROHIT KUMAR</td>
-        </tr>
-        <tr>
-          <th>Father's Name</th>
-          <td id="val-fname">RAJESH KUMAR</td>
-        </tr>
-        <tr>
-          <th>Category</th>
-          <td id="val-cat">OBC-NCL</td>
-        </tr>
-        <tr>
-          <th>Total Marks Obtained</th>
-          <td id="val-marks" style="font-weight: bold; color: #28a745;">685 / 720</td>
-        </tr>
-        <tr>
-          <th>All India Rank</th>
-          <td id="val-rank" style="font-weight: bold; color: #002147;">412</td>
-        </tr>
-        <tr>
-          <th>Result Status</th>
-          <td id="val-status" style="font-weight: bold; color: #dc3545;">QUALIFIED</td>
-        </tr>
-      </table>
+        <div class="form-row">
+          <div class="form-label">CAPTCHA :</div>
+          <div class="form-control">
+            <div class="captcha-wrap">
+              <div id="captchaCode" class="captcha-display">A1B2C3</div>
+              <button type="button" class="btn-refresh" onclick="refreshCaptcha()" aria-label="Refresh Captcha">↻</button>
+            </div>
+            <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+          </div>
+        </div>
 
-      <p>Your scorecard is ready for download.</p>
-      <!-- यहाँ आपका पीडीएफ लिंक लगेगा -->
-      <a href="#" class="download-btn">Download Score Card PDF</a>
-    </div>
+        <div class="form-row">
+          <div class="form-label"></div>
+          <div class="form-control">
+            <button id="submit-btn" type="button" class="btn-submit" onclick="verifyCaptcha()">SUBMIT</button>
+          </div>
+        </div>
 
-  </div>
+        <div id="download-panel" class="download-panel">
+          <button id="download-btn" type="button" class="btn-download-pdf">
+            <span>Download NEET UG 2026 Score Card</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
 
   <script>
-    // 6 अंकों का रैंडम कोड जनरेटर
-    function generateCaptcha() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // O,0,1,I हटाए गए हैं ताकि कन्फ्यूजन न हो
+    function generateRandomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // O, 0, 1, I हटाए गए हैं
       let result = '';
       for (let i = 0; i < 6; i++) {
         result += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -119,28 +137,37 @@
       return result;
     }
 
-    // रिफ्रेश बटन के लिए फंक्शन
     function refreshCaptcha() {
-      document.getElementById('captcha-display').innerText = generateCaptcha();
-      document.getElementById('captcha-input').value = '';
+      document.getElementById('captchaCode').innerText = generateRandomCode();
+      document.getElementById('captchaInput').value = '';
     }
 
-    // वेरीफाई करने के लिए फंक्शन
     function verifyCaptcha() {
-      const userCode = document.getElementById('captcha-input').value.trim().toUpperCase();
-      const actualCode = document.getElementById('captcha-display').innerText;
+      const userCode = document.getElementById('captchaInput').value.trim().toUpperCase();
+      const actualCode = document.getElementById('captchaCode').innerText;
+      const statusMsg = document.getElementById('status-msg');
+      const downloadPanel = document.getElementById('download-panel');
 
-      if (userCode === actualCode && userCode !== "") {
-        // कोड सही होने पर स्कोरकार्ड सेक्शन दिखाएं
-        document.getElementById('scorecard-section').style.display = 'block';
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      if (userCode === "" ) {
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'Please enter the CAPTCHA text.';
+        downloadPanel.classList.remove('visible');
+        return;
+      }
+
+      if (userCode === actualCode) {
+        statusMsg.className = 'status-msg success';
+        statusMsg.textContent = 'Verification successful. You can now download the score card.';
+        downloadPanel.classList.add('visible');
       } else {
-        alert("Invalid Security Code. Please try again.");
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'Invalid CAPTCHA code. Please try again.';
+        downloadPanel.classList.remove('visible');
         refreshCaptcha();
       }
     }
 
-    // पेज लोड होते ही पहला कैप्चा सेट करें
+    // पेज लोड होते ही कैप्चा सेट करें
     window.onload = refreshCaptcha;
   </script>
 
