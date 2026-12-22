@@ -123,14 +123,13 @@
   </main>
 
   <script>
-    let captchaToken = null, captchaProvider = null, widgetId = null;
-    const captchaContainer = document.getElementById("captcha-container");
-    const submitBtn = document.getElementById("submit-btn");
-    const statusMsg = document.getElementById("status-msg");
-    const downloadPanel = document.getElementById("download-panel");
-    const downloadBtn = document.getElementById("download-btn");
+    let captchaToken = null, widgetId = null;
+
+    // यहाँ अपनी वास्तविक Site Key डालें
+    const SITE_KEY = 'YOUR_SITE_KEY_HERE';
 
     function setStatus(type, text) {
+      const statusMsg = document.getElementById("status-msg");
       statusMsg.className = "status-msg " + type;
       statusMsg.textContent = text;
     }
@@ -138,6 +137,7 @@
     function onVerify(token) {
       captchaToken = token;
       setStatus("success", "CAPTCHA verified. Click SUBMIT to unlock your score card.");
+      const downloadPanel = document.getElementById("download-panel");
       if (downloadPanel.classList.contains("visible")) {
         downloadPanel.classList.remove("visible");
       }
@@ -148,87 +148,28 @@
       setStatus("error", "CAPTCHA expired. Please verify again.");
     }
 
-    async function loadConfig() {
-      try {
-        const res = await fetch('/api/config', { cache: "no-store" });
-        const cfg = await res.json();
-        captchaProvider = cfg.provider; 
+    window.onRecaptchaReady = () => {
+      widgetId = window.grecaptcha.render("#captcha-container", {
+        sitekey: SITE_KEY,
+        callback: onVerify,
+        "expired-callback": onExpire
+      });
+    };
 
-        if (!cfg.siteKey) {
-          setStatus("error", "CAPTCHA site key is not configured on the server yet.");
-          return;
-        }
+    const script = document.createElement("script");
+    script.src = "https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit";
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
 
-        if (captchaProvider === "turnstile") {
-          window.onTurnstileReady = () => {
-            widgetId = window.turnstile.render("#captcha-container", { sitekey: cfg.siteKey, callback: onVerify, "expired-callback": onExpire });
-          };
-          const script = document.createElement("script");
-          script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileReady&render=explicit";
-          script.async = true; script.defer = true; document.head.appendChild(script);
-        } else {
-          window.onRecaptchaReady = () => {
-            widgetId = window.grecaptcha.render("#captcha-container", { sitekey: cfg.siteKey, callback: onVerify, "expired-callback": onExpire });
-          };
-          const script = document.createElement("script");
-          script.src = "https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit";
-          script.async = true; script.defer = true; document.head.appendChild(script);
-        }
-      } catch (e) {
-        setStatus("error", "Could not initialize CAPTCHA service.");
-      }
-    }
-
-    submitBtn.addEventListener("click", () => {
+    document.getElementById("submit-btn").addEventListener("click", () => {
       if (!captchaToken) {
         setStatus("error", "Please complete the CAPTCHA verification first.");
         return;
       }
       setStatus("success", "Request verified. Click below to download the original PDF.");
-      downloadPanel.classList.add("visible");
+      document.getElementById("download-panel").classList.add("visible");
     });
-
-    downloadBtn.addEventListener("click", async () => {
-      if (!captchaToken) {
-        setStatus("error", "Verification expired. Please complete CAPTCHA again.");
-        downloadBtn.disabled = true;
-        return;
-      }
-      downloadBtn.disabled = true;
-      const span = downloadBtn.querySelector("span");
-      const prev = span.textContent;
-      span.textContent = "Downloading PDF...";
-      try {
-        const res = await fetch("/api/download", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token: captchaToken })
-        });
-
-        if (!res.ok) {
-          setStatus("error", "CAPTCHA verification failed. Please try again.");
-          return;
-        }
-
-        const blob = await res.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "NEET_UG_2026_Score_Card.pdf";
-        document.body.appendChild(a);
-        a.click();
-        A.remove();
-        setTimeout(() => window.URL.revokeObjectURL(url), 10000);
-        setTimeout(() => { resetWidget(); setStatus("success", "Score card downloaded successfully!"); }, 3000);
-      } catch (e) {
-        setStatus("error", "Network error while downloading PDF.");
-      } finally {
-        downloadBtn.disabled = false;
-        span.textContent = prev;
-      }
-    });
-
-    loadConfig();
   </script>
 </body>
 </html>
