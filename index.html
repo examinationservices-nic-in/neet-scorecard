@@ -6,66 +6,90 @@
   <title>NEET UG 2026 Score Card</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: #ffffff; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f8fafc; color: #1e293b; padding: 20px; }
 
-    .navy-strip { width: 100%; height: 8px; background: #002147; }
-    .main-wrap { max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid #002147; border-radius: 4px; }
+    .navy-strip { width: 100%; height: 6px; background: #002147; border-radius: 3px; margin-bottom: 30px; }
     
-    .captcha-box { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-    .captcha-code { font-family: monospace; font-size: 24px; font-weight: bold; background: #002147; color: #fff; padding: 10px 20px; letter-spacing: 5px; user-select: none; }
+    .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
     
-    .btn-action { background: #15803d; color: #fff; border: none; padding: 10px 20px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 4px; }
-    .btn-action:hover { background: #145332; }
+    h2 { font-size: 20px; color: #002147; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+    
+    .instruction { font-size: 14px; margin-bottom: 15px; color: #64748b; }
 
-    input[type="text"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; margin-bottom: 20px; }
+    .captcha-container { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; background: #f1f5f9; padding: 10px 15px; border-radius: 6px; }
+    
+    .captcha-display { font-family: 'Courier New', Courier, monospace; font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #002147; flex-grow: 1; text-align: center; user-select: none; }
+    
+    .btn-refresh { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #475569; transition: all 0.2s; }
+    .btn-refresh:hover { background: #e2e8f0; transform: rotate(180deg); }
 
-    #score-result { display: none; margin-top: 20px; padding: 15px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; }
+    .input-group { margin-bottom: 20px; }
+    
+    input[type="text"] { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; margin-top: 5px; }
+    input[type="text"]:focus { outline: none; border-color: #002147; }
+
+    .btn-submit { width: 100%; padding: 12px; background-color: #15803d; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-submit:hover { background-color: #145332; }
+
+    #download-section { display: none; margin-top: 25px; padding-top: 20px; border-top: 2px solid #e2e8f0; text-align: center; }
+    .btn-download { display: inline-block; padding: 12px 24px; background-color: #002147; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
   </style>
 </head>
 <body>
 
   <div class="navy-strip"></div>
 
-  <div class="main-wrap">
+  <div class="container">
     <h2>NEET UG 2026 Verification</h2>
-    <p style="margin: 15px 0;">Enter the code shown in the box to view your score:</p>
+    <p class="instruction">Enter the 6-character code shown below to view your result:</p>
 
-    <div class="captcha-box">
-      <div id="captcha-display" class="captcha-code">A7K9</div>
-      <button type="button" class="btn-action" onclick="generateCaptcha()">Refresh</button>
+    <div class="captcha-container">
+      <div id="captcha-code" class="captcha-display">A1B2C3</div>
+      <button type="button" class="btn-refresh" onclick="refreshCaptcha()" aria-label="Refresh Captcha">↻</button>
     </div>
 
-    <input type="text" id="captcha-input" placeholder="Type the code above" />
-    
-    <div>
-      <button type="button" class="btn-action" onclick="verifyCaptcha()">Submit</button>
+    <div class="input-group">
+      <input type="text" id="user-input" maxlength="6" placeholder="Enter 6 characters" />
     </div>
 
-    <div id="score-result">
-      <h3>NEET UG 2026 Score Card</h3>
-      <p>Status: Qualified</p>
+    <button type="button" class="btn-submit" onclick="verifyCaptcha()">SUBMIT</button>
+
+    <div id="download-section">
+      <p style="margin-bottom: 15px; color: #166534; font-weight: 600;">Verification Successful!</p>
+      <!-- यहाँ बाद में आपकी PDF फाइल का लिंक लग जाएगा -->
+      <a href="#" class="btn-download">Download Score Card PDF</a>
     </div>
   </div>
 
   <script>
-    const validCodes = ["A7K9", "X4M2", "B3P8", "R9W1"];
-    let currentCode = "A7K9";
+    function generateRandomCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let result = '';
+      for (let i = 0; i < 6; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
 
-    function generateCaptcha() {
-      const randomIndex = Math.floor(Math.random() * validCodes.length);
-      currentCode = validCodes[randomIndex];
-      document.getElementById('captcha-display').innerText = currentCode;
+    function refreshCaptcha() {
+      document.getElementById('captcha-code').innerText = generateRandomCode();
     }
 
     function verifyCaptcha() {
-      const input = document.getElementById('captcha-input').value.trim().toUpperCase();
-      if (input === currentCode) {
-        document.getElementById('score-result').style.display = 'block';
-        alert("Verification Successful!");
+      const userCode = document.getElementById('user-input').value.toUpperCase().trim();
+      const actualCode = document.getElementById('captcha-code').innerText;
+
+      if (userCode === actualCode && userCode !== "") {
+        document.getElementById('download-section').style.display = 'block';
       } else {
         alert("Invalid code. Please try again.");
+        refreshCaptcha();
+        document.getElementById('user-input').value = '';
       }
     }
+
+    // पेज लोड होते ही पहला कैप्चा जनरेट करें
+    window.onload = refreshCaptcha;
   </script>
 
 </body>
