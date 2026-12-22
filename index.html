@@ -2,123 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#002147">
-  <title>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) - 2026 Score Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEET UG 2026 Score Card</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Helvetica, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
-    
-    .top-header { background: #ffffff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 3px solid #002147; min-height: 80px; }
-    .header-left, .header-right { display: flex; align-items: center; }
-    .header-left { justify-content: flex-start; }
-    .header-right { flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; }
-    .header-logo { height: 38px; width: auto; max-width: 240px; object-fit: contain; display: block; }
-    .header-center { text-align: center; flex: 1; padding: 0 10px; }
-    .header-center h1 { font-size: 17px; font-weight: 700; color: #111827; line-height: 1.35; text-transform: uppercase; }
-    .header-center p { font-size: 15px; font-weight: 600; color: #002147; margin-top: 3px; }
-    
+    body { font-family: Arial, sans-serif; background: #ffffff; }
+
     .navy-strip { width: 100%; height: 8px; background: #002147; }
+    .main-wrap { max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid #002147; border-radius: 4px; }
     
-    .main-wrap { flex: 1; width: 100%; max-width: 960px; margin: 40px auto; padding: 0 16px; min-height: 60vh; }
-    .result-box { border: 1px solid #002147; border-radius: 4px; padding: 16px; margin-bottom: 20px; }
-    .result-box-header { background: #002147; color: #fff; padding: 10px 14px; display: flex; align-items: center; }
-    .result-box-body { padding: 24px 20px; }
+    .captcha-box { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .captcha-code { font-family: monospace; font-size: 24px; font-weight: bold; background: #002147; color: #fff; padding: 10px 20px; letter-spacing: 5px; user-select: none; }
     
-    .form-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-    .form-label { width: 145px; text-align: right; font-size: 13.5px; color: #111827; padding-top: 6px; }
-    .form-label .hint { color: #15803d; font-weight: 700; font-size: 13px; display: block; }
-    .form-control { flex: 1; min-width: 0; }
-    
-    .status-msg { display: none; margin-top: 10px; padding: 9px 12px; border: 1px solid; border-radius: 4px; font-size: 13.5px; }
-    .status-msg.error { display: block; background: #fef2f2; border-color: #fecaca; color: #991b1b; }
-    .status-msg.success { display: block; background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-    
-    .btn-submit { background: #15803d; color: #fff; border: 1px solid #145332; border-radius: 4px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-submit:hover { background: #145332; }
-    
-    .download-panel { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
-    .download-panel.visible { display: block; }
-    .btn-download-pdf { width: 100%; background: #002147; color: #fff; border: none; border-radius: 4px; padding: 12px 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    
-    input[type="text"] { width: 100%; max-width: 250px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; }
-    input[type="text"]:focus { outline: none; border-color: #002147; }
+    .btn-action { background: #15803d; color: #fff; border: none; padding: 10px 20px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+    .btn-action:hover { background: #145332; }
 
-    @media (max-width: 640px) {
-      .top-header { flex-direction: column; text-align: center; padding: 12px 14px; gap: 12px; }
-      .header-left, .header-right { justify-content: center; align-items: center; }
-      .header-right { flex-direction: row; gap: 10px; }
-      .header-logo { height: 32px; }
-      .header-center h1 { font-size: 15px; }
-      .header-center p { font-size: 13.5px; }
-      .form-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .form-label { text-align: left; padding-top: 0; width: 100%; }
-      .btn-submit { width: 100%; }
-      input[type="text"] { max-width: 100%; }
-    }
+    input[type="text"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; margin-bottom: 20px; }
+
+    #score-result { display: none; margin-top: 20px; padding: 15px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; }
   </style>
-
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 
-  <header class="top-header">
-    <div class="header-left">
-      <img src="public/left-logo.png" alt="Department of Higher Education" class="header-logo" />
-    </div>
-    <div class="header-center">
-      <h1>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026</h1>
-      <p>Score Card</p>
-    </div>
-    <div class="header-right">
-      <img src="public/nta-logo.png" alt="National Testing Agency" class="header-logo" />
-      <img src="public/nmc-logo.png" alt="National Medical Commission" class="header-logo" />
-    </div>
-  </header>
-
   <div class="navy-strip"></div>
 
-  <main class="main-wrap">
-    <section class="result-box">
-      <div class="result-box-header">
-        <h2>View Result</h2>
-      </div>
-      <div class="result-box-body">
+  <div class="main-wrap">
+    <h2>NEET UG 2026 Verification</h2>
+    <p style="margin: 15px 0;">Enter the code shown in the box to view your score:</p>
 
-        <div class="form-row">
-          <label for="captchaInput" class="form-label">
-            Enter CAPTCHA
-            <span class="hint">(case sensitive)</span>
-          </label>
-          <div class="form-control">
-            <input type="text" id="captchaInput" placeholder="Enter CAPTCHA" aria-label="Enter CAPTCHA" />
-          </div>
-        </div>
+    <div class="captcha-box">
+      <div id="captcha-display" class="captcha-code">A7K9</div>
+      <button type="button" class="btn-action" onclick="generateCaptcha()">Refresh</button>
+    </div>
 
-        <div class="form-row">
-          <div class="form-label">CAPTCHA :</div>
-          <div class="form-control">
-            <div class="g-recaptcha" data-sitekey="6Ld8h04uAAAAAML_KL-MRcXp5v5NaBHkxXtuP9f3"></div>
-            <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
-          </div>
-        </div>
+    <input type="text" id="captcha-input" placeholder="Type the code above" />
+    
+    <div>
+      <button type="button" class="btn-action" onclick="verifyCaptcha()">Submit</button>
+    </div>
 
-        <div class="form-row">
-          <div class="form-label"></div>
-          <div class="form-control">
-            <button id="submit-btn" type="button" class="btn-submit">SUBMIT</button>
-          </div>
-        </div>
+    <div id="score-result">
+      <h3>NEET UG 2026 Score Card</h3>
+      <p>Status: Qualified</p>
+    </div>
+  </div>
 
-        <div id="download-panel" class="download-panel">
-          <button id="download-btn" type="button" class="btn-download-pdf">
-            <span>Download NEET UG 2026 Score Card</span>
-          </button>
-        </div>
+  <script>
+    const validCodes = ["A7K9", "X4M2", "B3P8", "R9W1"];
+    let currentCode = "A7K9";
 
-      </div>
-    </section>
-  </main>
+    function generateCaptcha() {
+      const randomIndex = Math.floor(Math.random() * validCodes.length);
+      currentCode = validCodes[randomIndex];
+      document.getElementById('captcha-display').innerText = currentCode;
+    }
+
+    function verifyCaptcha() {
+      const input = document.getElementById('captcha-input').value.trim().toUpperCase();
+      if (input === currentCode) {
+        document.getElementById('score-result').style.display = 'block';
+        alert("Verification Successful!");
+      } else {
+        alert("Invalid code. Please try again.");
+      }
+    }
+  </script>
 
 </body>
 </html>
