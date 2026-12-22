@@ -9,7 +9,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Arial, Helvetica, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
     
-    /* Header Layout */
     .top-header { background: #ffffff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 3px solid #002147; min-height: 80px; }
     .header-left, .header-right { display: flex; align-items: center; }
     .header-left { justify-content: flex-start; }
@@ -31,8 +30,6 @@
     .form-label .hint { color: #15803d; font-weight: 700; font-size: 13px; display: block; }
     .form-control { flex: 1; min-width: 0; }
     
-    .captcha-widget-wrap { min-height: 68px; display: flex; align-items: center; overflow-x: auto; margin: 12px 0; }
-    
     .status-msg { display: none; margin-top: 10px; padding: 9px 12px; border: 1px solid; border-radius: 4px; font-size: 13.5px; }
     .status-msg.error { display: block; background: #fef2f2; border-color: #fecaca; color: #991b1b; }
     .status-msg.success { display: block; background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
@@ -43,7 +40,6 @@
     .download-panel { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
     .download-panel.visible { display: block; }
     .btn-download-pdf { width: 100%; background: #002147; color: #fff; border: none; border-radius: 4px; padding: 12px 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-download-pdf:disabled { opacity: 0.6; cursor: not-allowed; }
     
     input[type="text"] { width: 100%; max-width: 250px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; }
     input[type="text"]:focus { outline: none; border-color: #002147; }
@@ -61,6 +57,8 @@
       input[type="text"] { max-width: 100%; }
     }
   </style>
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 
@@ -100,7 +98,8 @@
         <div class="form-row">
           <div class="form-label">CAPTCHA :</div>
           <div class="form-control">
-            <div id="captcha-container" class="captcha-widget-wrap"></div>
+            <div class="g-recaptcha" data-sitekey="6Ld8h04uAAAAAML_KL-MRcXp5v5NaBHkxXtuP9f3"></div>
+            <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -108,7 +107,6 @@
           <div class="form-label"></div>
           <div class="form-control">
             <button id="submit-btn" type="button" class="btn-submit">SUBMIT</button>
-            <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -122,54 +120,5 @@
     </section>
   </main>
 
-  <script>
-    let captchaToken = null, widgetId = null;
-
-    // यहाँ अपनी वास्तविक Site Key डालें
-    const SITE_KEY = 6Ld8h04uAAAAAML_KL-MRcXp5v5NaBHkxXtuP9f3
-
-    function setStatus(type, text) {
-      const statusMsg = document.getElementById("status-msg");
-      statusMsg.className = "status-msg " + type;
-      statusMsg.textContent = text;
-    }
-
-    function onVerify(token) {
-      captchaToken = token;
-      setStatus("success", "CAPTCHA verified. Click SUBMIT to unlock your score card.");
-      const downloadPanel = document.getElementById("download-panel");
-      if (downloadPanel.classList.contains("visible")) {
-        downloadPanel.classList.remove("visible");
-      }
-    }
-
-    function onExpire() {
-      captchaToken = null;
-      setStatus("error", "CAPTCHA expired. Please verify again.");
-    }
-
-    window.onRecaptchaReady = () => {
-      widgetId = window.grecaptcha.render("#captcha-container", {
-        sitekey: SITE_KEY,
-        callback: onVerify,
-        "expired-callback": onExpire
-      });
-    };
-
-    const script = document.createElement("script");
-    script.src = "https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit";
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
-
-    document.getElementById("submit-btn").addEventListener("click", () => {
-      if (!captchaToken) {
-        setStatus("error", "Please complete the CAPTCHA verification first.");
-        return;
-      }
-      setStatus("success", "Request verified. Click below to download the original PDF.");
-      document.getElementById("download-panel").classList.add("visible");
-    });
-  </script>
 </body>
 </html>
